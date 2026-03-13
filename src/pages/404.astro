@@ -1,0 +1,21 @@
+---
+import PageLayout from "@/layouts/PageLayout.astro";
+import { SITE }   from "@/data/site";
+---
+
+<PageLayout
+  title={`Pagina no encontrada — ${SITE.name}`}
+  description="La pagina que buscas no existe. Regresa al inicio para explorar nuestras oraciones."
+>
+  <main id="contenido-principal">
+    <div class="not-found">
+      <div class="not-found__code">404</div>
+      <h1 class="not-found__title">Pagina no encontrada</h1>
+      <p class="not-found__desc">
+        La pagina que buscas no existe o ha sido movida.
+        Te invitamos a explorar nuestras oraciones.
+      </p>
+      <a href="/" class="btn btn--primary">Volver al inicio</a>
+    </div>
+  </main>
+</PageLayout>

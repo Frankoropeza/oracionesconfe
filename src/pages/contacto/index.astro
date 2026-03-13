@@ -1,0 +1,61 @@
+---
+import PageLayout from "@/layouts/PageLayout.astro";
+import PageHero   from "@/components/PageHero.astro";
+import { SITE }   from "@/data/site";
+---
+
+<PageLayout
+  title={`Contacto — ${SITE.name}`}
+  description="Contacta con Oraciones con Fe. Envianos tus intenciones de oracion, sugerencias o cualquier consulta sobre nuestra comunidad."
+  breadcrumbs={[
+    { name: "Inicio", href: "/" },
+    { name: "Contacto" },
+  ]}
+>
+  <main id="contenido-principal">
+
+    <PageHero
+      eyebrow="Contacto"
+      title="Hablemos"
+      desc="Envianos tus intenciones de oracion, sugerencias o cualquier consulta. Estamos aqui para acompanarte en tu camino de fe."
+    />
+
+    <section class="section section--white">
+      <div class="container">
+        <div style="max-width: 700px; margin: 0 auto; text-align: center;">
+
+          <p style="font-size: var(--font-size-lg); color: var(--color-text); margin-bottom: 2rem; line-height: 1.7;">
+            La forma mas rapida de comunicarte con nosotros es a traves de WhatsApp.
+            Tambien puedes enviarnos un correo electronico.
+          </p>
+
+          <div style="display: flex; flex-direction: column; gap: 1rem; align-items: center; margin-bottom: 3rem;">
+            <a href={`https://wa.me/${SITE.whatsapp}`}
+              class="btn btn--primary" target="_blank" rel="noopener"
+              style="width: 100%; max-width: 400px;">
+              Escribenos por WhatsApp
+            </a>
+            <a href={`mailto:${SITE.email}`}
+              class="btn btn--outline"
+              style="width: 100%; max-width: 400px;">
+              Enviar correo electronico
+            </a>
+          </div>
+
+          <div style="background: var(--color-accent); padding: 2rem; border-radius: var(--border-radius-lg); text-align: left;">
+            <h3 style="font-size: var(--font-size-lg); font-weight: 700; color: var(--color-secondary); margin-bottom: 1rem;">
+              Intenciones de Oracion
+            </h3>
+            <p style="font-size: var(--font-size-sm); color: var(--color-text-light); line-height: 1.7;">
+              Si tienes una intencion especial por la cual te gustaria que nuestra comunidad
+              ore, no dudes en compartirla. Cada dia llevamos las intenciones de nuestros
+              hermanos ante el Senor en oracion comunitaria.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+</PageLayout>

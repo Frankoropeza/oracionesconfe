@@ -1,0 +1,76 @@
+---
+import PageLayout from "@/layouts/PageLayout.astro";
+import { SITE }   from "@/data/site";
+import { getCollection } from "astro:content";
+
+export async function getStaticPaths() {
+  const oraciones = await getCollection("oraciones");
+  return oraciones.map(entry => ({
+    params: { slug: entry.slug },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await entry.render();
+
+const formattedDate = entry.data.pubDate.toLocaleDateString("es-MX", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+});
+---
+
+<PageLayout
+  title={`${entry.data.title} — ${SITE.name}`}
+  description={entry.data.description}
+  breadcrumbs={[
+    { name: "Inicio", href: "/" },
+    { name: "Oraciones", href: "/oraciones" },
+    { name: entry.data.title },
+  ]}
+>
+  <main id="contenido-principal">
+
+    <section class="page-hero-std">
+      <div class="container">
+        <div class="page-hero-std__inner page-hero-std__inner--solo">
+          <div class="page-hero-std__left">
+            <span class="page-hero-std__eyebrow">{entry.data.categoria}</span>
+            <h1 class="page-hero-std__title">{entry.data.title}</h1>
+            <p class="page-hero-std__desc">{entry.data.description}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="oracion-detail">
+      <div class="container">
+        <div class="oracion-detail__inner">
+
+          <div class="oracion-detail__meta">
+            <span class="oracion-detail__categoria">{entry.data.categoria}</span>
+            <span class="oracion-detail__date">{formattedDate}</span>
+            {entry.data.duracion_lectura && (
+              <span class="oracion-detail__reading">&middot; {entry.data.duracion_lectura} min de lectura</span>
+            )}
+          </div>
+
+          <div class="prose">
+            <Content />
+          </div>
+
+          <div style="margin-top: 3rem; text-align: center;">
+            <a href="/oraciones" class="btn btn--primary">Ver mas oraciones</a>
+            <a href={`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(`Quiero compartir esta oracion: ${entry.data.title}`)}`}
+              class="btn btn--outline" target="_blank" rel="noopener" style="margin-left: 0.75rem;">
+              Compartir por WhatsApp
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+</PageLayout>

@@ -1,0 +1,55 @@
+---
+export interface Props {
+  title:       string;
+  slug:        string;
+  description: string;
+  pubDate:     Date;
+  categoria:   string;
+  duracion_lectura?: number;
+  imagen?:     string;
+}
+
+const {
+  title,
+  slug,
+  description,
+  pubDate,
+  categoria,
+  duracion_lectura,
+  imagen,
+} = Astro.props;
+
+const formattedDate = pubDate.toLocaleDateString("es-MX", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+});
+---
+
+<article class="oracion-card">
+  <a href={`/oraciones/${slug}`} aria-label={`Leer: ${title}`}>
+    {imagen ? (
+      <div class="oracion-card__img-wrap">
+        <img src={imagen} alt={title} class="oracion-card__img" loading="lazy" />
+      </div>
+    ) : (
+      <div class="oracion-card__img-wrap">
+        <span class="oracion-card__placeholder" aria-hidden="true">&#10013;</span>
+      </div>
+    )}
+  </a>
+  <div class="oracion-card__body">
+    <div class="oracion-card__meta">
+      <span class="oracion-card__categoria">{categoria}</span>
+      <span class="oracion-card__date">{formattedDate}</span>
+      {duracion_lectura && <span class="oracion-card__reading">&middot; {duracion_lectura} min</span>}
+    </div>
+    <h3 class="oracion-card__title">
+      <a href={`/oraciones/${slug}`}>{title}</a>
+    </h3>
+    <p class="oracion-card__desc">{description}</p>
+    <a href={`/oraciones/${slug}`} class="oracion-card__link">
+      Leer oracion <span aria-hidden="true">&rarr;</span>
+    </a>
+  </div>
+</article>

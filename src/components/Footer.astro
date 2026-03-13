@@ -1,0 +1,66 @@
+---
+import { SITE } from "@/data/site";
+---
+
+<footer class="footer" role="contentinfo">
+  <div class="footer__main">
+    <div class="container">
+      <div class="footer__grid">
+
+        <div>
+          <p class="footer__brand-name">&#10013; Oraciones <span>con Fe</span></p>
+          <p class="footer__brand-desc">
+            Comunidad de oraciones catolicas, devocionales y reflexiones espirituales
+            para fortalecer tu fe y encontrar paz interior cada dia.
+          </p>
+          <ul class="footer__contact-list">
+            <li>
+              <a href={`mailto:${SITE.email}`} class="footer__contact-item">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                  <polyline points="22,6 12,13 2,6"/>
+                </svg>
+                <span>{SITE.email}</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer__col-title">Oraciones</h3>
+          <ul class="footer__list">
+            <li><a href="/oraciones" class="footer__link">Todas las oraciones</a></li>
+            <li><a href="/oraciones" class="footer__link">Virgen Maria</a></li>
+            <li><a href="/oraciones" class="footer__link">Santos</a></li>
+            <li><a href="/oraciones" class="footer__link">Sanacion</a></li>
+            <li><a href="/oraciones" class="footer__link">Gratitud</a></li>
+            <li><a href="/oraciones" class="footer__link">Familia</a></li>
+            <li><a href="/oraciones" class="footer__link">Proteccion</a></li>
+            <li><a href="/oraciones" class="footer__link">Difuntos</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer__col-title">Comunidad</h3>
+          <ul class="footer__list">
+            <li><a href="/nosotros" class="footer__link">Nosotros</a></li>
+            <li><a href="/contacto" class="footer__link">Contacto</a></li>
+            <li><a href={`https://wa.me/${SITE.whatsapp}`} class="footer__link" target="_blank" rel="noopener">Grupo de WhatsApp</a></li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="footer__bottom">
+    <div class="container">
+      <div class="footer__bottom-inner">
+        <p class="footer__copy">&copy; {new Date().getFullYear()} {SITE.name}. Todos los derechos reservados.</p>
+        <nav class="footer__legal" aria-label="Legal">
+          <a href="/contacto">Contacto</a>
+        </nav>
+      </div>
+    </div>
+  </div>
+</footer>

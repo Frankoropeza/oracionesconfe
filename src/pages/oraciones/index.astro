@@ -1,0 +1,54 @@
+---
+import PageLayout    from "@/layouts/PageLayout.astro";
+import PageHero      from "@/components/PageHero.astro";
+import OracionCard   from "@/components/OracionCard.astro";
+import { SITE }      from "@/data/site";
+import { getCollection } from "astro:content";
+
+const oraciones = (await getCollection("oraciones"))
+  .filter(o => !o.data.draft)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<PageLayout
+  title={`Todas las Oraciones — ${SITE.name}`}
+  description="Encuentra oraciones catolicas para cada momento: sanacion, gratitud, proteccion, familia, Virgen Maria, santos y difuntos."
+  breadcrumbs={[
+    { name: "Inicio", href: "/" },
+    { name: "Oraciones" },
+  ]}
+>
+  <main id="contenido-principal">
+
+    <PageHero
+      eyebrow="Oraciones Catolicas"
+      title="Todas las Oraciones"
+      desc="Explora nuestra coleccion de oraciones catolicas organizadas por categoria. Encuentra la oracion que tu corazon necesita hoy."
+    />
+
+    <section class="section section--white">
+      <div class="container">
+        {oraciones.length > 0 ? (
+          <div class="oracion-grid">
+            {oraciones.map(oracion => (
+              <OracionCard
+                title={oracion.data.title}
+                slug={oracion.slug}
+                description={oracion.data.description}
+                pubDate={oracion.data.pubDate}
+                categoria={oracion.data.categoria}
+                duracion_lectura={oracion.data.duracion_lectura}
+                imagen={oracion.data.imagen}
+              />
+            ))}
+          </div>
+        ) : (
+          <p style="text-align: center; color: var(--color-text-light); padding: 3rem 0;">
+            Pronto publicaremos nuevas oraciones. Vuelve pronto.
+          </p>
+        )}
+      </div>
+    </section>
+
+  </main>
+</PageLayout>

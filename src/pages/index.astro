@@ -1,0 +1,145 @@
+---
+import PageLayout    from "@/layouts/PageLayout.astro";
+import SectionHeader from "@/components/SectionHeader.astro";
+import OracionCard   from "@/components/OracionCard.astro";
+import { SITE }      from "@/data/site";
+import { getCollection } from "astro:content";
+
+const oraciones = (await getCollection("oraciones"))
+  .filter(o => !o.data.draft)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const latest = oraciones.slice(0, 6);
+const featured = oraciones[0];
+
+const categorias = [
+  { name: "Virgen Maria",  icon: "&#127801;", slug: "virgen-maria" },
+  { name: "Santos",        icon: "&#9734;",   slug: "santos" },
+  { name: "Sanacion",      icon: "&#128156;", slug: "sanacion" },
+  { name: "Gratitud",      icon: "&#128591;", slug: "gratitud" },
+  { name: "Familia",       icon: "&#127968;", slug: "familia" },
+  { name: "Proteccion",    icon: "&#128737;", slug: "proteccion" },
+  { name: "Difuntos",      icon: "&#128367;", slug: "difuntos" },
+];
+---
+
+<PageLayout
+  title={`${SITE.name} — Oraciones catolicas, devocionales y reflexiones espirituales`}
+  description={SITE.description}
+>
+  <main id="contenido-principal">
+
+    <!-- Hero con oracion del dia -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero__inner">
+          <div>
+            <span class="hero__badge">Oracion del dia</span>
+            <h1 class="hero__title">
+              Fortalece tu <span>fe</span> con oraciones que tocan el corazon
+            </h1>
+            <p class="hero__intro">
+              Descubre oraciones catolicas para cada momento de tu vida: sanacion,
+              gratitud, proteccion, por la familia y los difuntos. Una comunidad
+              que reza unida cada dia.
+            </p>
+            <div class="hero__ctas">
+              <a href="/oraciones" class="btn btn--primary">Explorar oraciones</a>
+              <a href={`https://wa.me/${SITE.whatsapp}`} class="btn btn--outline" target="_blank" rel="noopener">
+                Unete a la comunidad
+              </a>
+            </div>
+            <div class="hero__metrics">
+              <div>
+                <span class="hero__metric-value">200+</span>
+                <span class="hero__metric-label">Oraciones</span>
+              </div>
+              <div>
+                <span class="hero__metric-value">7</span>
+                <span class="hero__metric-label">Categorias</span>
+              </div>
+              <div>
+                <span class="hero__metric-value">24/7</span>
+                <span class="hero__metric-label">Comunidad activa</span>
+              </div>
+            </div>
+          </div>
+
+          {featured && (
+            <div class="hero__right">
+              <p><strong>Oracion destacada:</strong> {featured.data.title}</p>
+              <p>{featured.data.description}</p>
+              <p>
+                <a href={`/oraciones/${featured.slug}`} style="color: var(--color-primary-light); font-weight: 700;">
+                  Leer oracion completa &rarr;
+                </a>
+              </p>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+
+    <!-- Categorias -->
+    <section class="section section--accent">
+      <div class="container">
+        <SectionHeader
+          title="Categorias de Oraciones"
+          subtitle="Encuentra la oracion perfecta para cada momento y necesidad espiritual"
+        />
+        <div class="categorias-grid">
+          {categorias.map(cat => (
+            <a href="/oraciones" class="categoria-card">
+              <span class="categoria-card__icon" set:html={cat.icon} />
+              <span class="categoria-card__name">{cat.name}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Ultimas oraciones -->
+    <section class="section section--white">
+      <div class="container">
+        <SectionHeader
+          title="Ultimas Oraciones"
+          subtitle="Las oraciones mas recientes de nuestra comunidad"
+          link={{ text: "Ver todas las oraciones", href: "/oraciones" }}
+        />
+        <div class="oracion-grid">
+          {latest.map(oracion => (
+            <OracionCard
+              title={oracion.data.title}
+              slug={oracion.slug}
+              description={oracion.data.description}
+              pubDate={oracion.data.pubDate}
+              categoria={oracion.data.categoria}
+              duracion_lectura={oracion.data.duracion_lectura}
+              imagen={oracion.data.imagen}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Comunidad -->
+    <section class="lead-capture">
+      <div class="container">
+        <h2 class="lead-capture__title">Unete a nuestra comunidad de oracion</h2>
+        <p class="lead-capture__subtitle">
+          Recibe la oracion del dia, reflexiones espirituales y comparte
+          tus intenciones con miles de hermanos en la fe.
+        </p>
+        <div class="lead-capture__ctas">
+          <a href={`https://wa.me/${SITE.whatsapp}`} class="btn btn--white" target="_blank" rel="noopener">
+            Unirse por WhatsApp
+          </a>
+          <a href="/contacto" class="btn btn--outline" style="border-color: rgba(255,255,255,0.5); color: #fff;">
+            Contactanos
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</PageLayout>

@@ -1,0 +1,27 @@
+---
+export interface Props {
+  eyebrow?: string;
+  title:    string;
+  desc:     string;
+  desc2?:   string;
+}
+
+const { eyebrow, title, desc, desc2 } = Astro.props;
+---
+
+<section class={`page-hero-std`}>
+  <div class="container">
+    <div class={`page-hero-std__inner${desc2 ? "" : " page-hero-std__inner--solo"}`}>
+      <div class="page-hero-std__left">
+        {eyebrow && <span class="page-hero-std__eyebrow">{eyebrow}</span>}
+        <h1 class="page-hero-std__title">{title}</h1>
+        <p class="page-hero-std__desc">{desc}</p>
+      </div>
+      {desc2 && (
+        <div class="page-hero-std__right">
+          <p>{desc2}</p>
+        </div>
+      )}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,81 @@
+---
+import PageLayout from "@/layouts/PageLayout.astro";
+import PageHero   from "@/components/PageHero.astro";
+import { SITE }   from "@/data/site";
+---
+
+<PageLayout
+  title={`Nosotros — ${SITE.name}`}
+  description="Conoce la mision de Oraciones con Fe: una comunidad catolica dedicada a compartir oraciones, devocionales y reflexiones espirituales."
+  breadcrumbs={[
+    { name: "Inicio", href: "/" },
+    { name: "Nosotros" },
+  ]}
+>
+  <main id="contenido-principal">
+
+    <PageHero
+      eyebrow="Nuestra Mision"
+      title="Sobre Oraciones con Fe"
+      desc="Somos una comunidad catolica dedicada a compartir la fe a traves de la oracion, acercando a las personas a Dios en cada momento de su vida."
+    />
+
+    <section class="section section--white">
+      <div class="container">
+        <div class="about-content">
+          <div>
+            <p>
+              <strong>Oraciones con Fe</strong> nacio con un proposito claro: crear un espacio donde
+              cualquier persona pueda encontrar oraciones autenticas, devocionales profundas y
+              reflexiones espirituales que fortalezcan su relacion con Dios.
+            </p>
+            <p>
+              Creemos firmemente en el poder de la oracion comunitaria. Cuando rezamos juntos,
+              nuestras voces se elevan con mas fuerza al cielo. Por eso, hemos construido esta
+              plataforma donde miles de hispanohablantes se reunen diariamente para orar,
+              compartir intenciones y fortalecer su fe.
+            </p>
+            <p>
+              Nuestro contenido abarca oraciones a la Virgen Maria, a los santos, oraciones de
+              sanacion, gratitud, proteccion para la familia, y oraciones por los fieles difuntos.
+              Cada oracion ha sido cuidadosamente seleccionada y redactada siguiendo la tradicion
+              catolica.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--accent">
+      <div class="container">
+        <div class="about-values">
+          <div class="about-value">
+            <div class="about-value__icon">&#128591;</div>
+            <h3 class="about-value__title">Fe Autentica</h3>
+            <p class="about-value__desc">
+              Todas nuestras oraciones siguen fielmente la tradicion catolica
+              y la ensenanza de la Iglesia.
+            </p>
+          </div>
+          <div class="about-value">
+            <div class="about-value__icon">&#10084;&#65039;</div>
+            <h3 class="about-value__title">Comunidad</h3>
+            <p class="about-value__desc">
+              Creemos en el poder de rezar juntos. Nuestra comunidad se
+              apoya mutuamente en la fe.
+            </p>
+          </div>
+          <div class="about-value">
+            <div class="about-value__icon">&#127775;</div>
+            <h3 class="about-value__title">Accesible</h3>
+            <p class="about-value__desc">
+              Las oraciones deben estar al alcance de todos, sin importar
+              donde estes o que momento vivas.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</PageLayout>

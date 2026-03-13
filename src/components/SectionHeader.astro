@@ -1,0 +1,19 @@
+---
+export interface Props {
+  title:    string;
+  subtitle?: string;
+  link?:    { text: string; href: string };
+}
+
+const { title, subtitle, link } = Astro.props;
+---
+
+<div class="section-header">
+  <div class="section-header__left">
+    <h2 class="section-header__title">{title}</h2>
+    {subtitle && <p class="section-header__subtitle">{subtitle}</p>}
+    {link && (
+      <a href={link.href} class="section-header__link">{link.text} &rarr;</a>
+    )}
+  </div>
+</div>
