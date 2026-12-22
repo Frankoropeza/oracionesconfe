@@ -33,7 +33,7 @@ const oraciones = (await getCollection("oraciones"))
             {oraciones.map(oracion => (
               <OracionCard
                 title={oracion.data.title}
-                slug={oracion.slug}
+                slug={oracion.id}
                 description={oracion.data.description}
                 pubDate={oracion.data.pubDate}
                 categoria={oracion.data.categoria}

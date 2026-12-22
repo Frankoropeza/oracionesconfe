@@ -70,7 +70,7 @@ const categorias = [
               <p><strong>Oracion destacada:</strong> {featured.data.title}</p>
               <p>{featured.data.description}</p>
               <p>
-                <a href={`/oraciones/${featured.slug}`} style="color: var(--color-primary-light); font-weight: 700;">
+                <a href={`/oraciones/${featured.id}`} style="color: var(--color-primary-light); font-weight: 700;">
                   Leer oracion completa &rarr;
                 </a>
               </p>
@@ -110,7 +110,7 @@ const categorias = [
           {latest.map(oracion => (
             <OracionCard
               title={oracion.data.title}
-              slug={oracion.slug}
+              slug={oracion.id}
               description={oracion.data.description}
               pubDate={oracion.data.pubDate}
               categoria={oracion.data.categoria}
